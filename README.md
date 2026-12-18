@@ -1,9 +1,13 @@
 # 우리집 가전 매뉴얼 (House Appliance Manual)
 
 집에 있는 가전마다 **넣어도 되는 것 / 절대 금지**, **단계별 관리법**, **주기별 점검표**를 한 화면에 모아 두는 단일 파일 웹앱입니다.
-`index.html` 하나만 있으면 동작하고, 빌드 도구·외부 CDN·서버·계정이 전혀 필요 없습니다.
+`index.html` 하나만 있으면 동작하고, 앱 기능에는 빌드 도구·서버·계정이 필요 없습니다.
 
-> A single-file web app that keeps each home appliance's do's and don'ts, step-by-step care guides, and a maintenance checklist with per-item intervals. No build step, no CDN, no server — everything is stored in the browser's `localStorage`.
+바로 쓰기: **https://codex-devlab.github.io/home-appliance-manual/**
+
+> 위 주소로 배포한 페이지에는 Google 광고(AdSense)와 방문 통계(Google Analytics) 스크립트가 들어 있습니다. 입력한 가전 정보와 점검 기록은 이와 상관없이 브라우저에만 저장되고 서버로 보내지 않습니다.
+
+> A single-file web app that keeps each home appliance's do's and don'ts, step-by-step care guides, and a maintenance checklist with per-item intervals. No build step and no backend — your data is stored only in the browser's `localStorage`. Hosted at https://codex-devlab.github.io/home-appliance-manual/ (the hosted page loads Google AdSense and Google Analytics).
 
 ---
 
@@ -162,7 +166,7 @@
 
 ## 저장 위치
 
-모든 기록은 브라우저 `localStorage`에만 있습니다. 서버로 보내는 것은 없습니다.
+모든 기록은 브라우저 `localStorage`에만 있습니다. 앱이 기록을 서버로 보내는 일은 없습니다. (배포 페이지의 Google 광고·방문 통계 스크립트는 기록 내용을 읽지 않습니다.)
 
 | 키 | 내용 |
 | --- | --- |
@@ -179,7 +183,9 @@
 
 ```
 home-appliance-manual/
-├── index.html   # 앱 전체 — HTML + CSS + JavaScript (의존성 없음)
+├── index.html   # 앱 전체 — HTML + CSS + JavaScript (앱 로직 의존성 없음)
+├── VERSION      # 릴리즈 버전 (바꿔서 main에 올리면 자동 릴리즈)
+├── .github/workflows/release.yml  # 태그·Release 생성, 블로그 배포
 ├── README.md
 ├── LICENSE      # MIT
 └── .gitignore
@@ -200,7 +206,7 @@ home-appliance-manual/
 
 ## 브라우저
 
-최신 Chrome · Edge · Safari · Firefox. iOS/Android 모바일 브라우저에서도 동작합니다. (ES2017 수준 문법 사용, 외부 라이브러리 없음)
+최신 Chrome · Edge · Safari · Firefox. iOS/Android 모바일 브라우저에서도 동작합니다. (ES2017 수준 문법 사용, 앱 로직에 외부 라이브러리 없음)
 
 ## 라이선스
 
